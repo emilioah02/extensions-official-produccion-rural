@@ -1,0 +1,33 @@
+schema_version: "1.0"
+name: produccion-rural
+version: 1.0.0
+publisher: agromeda
+display_name: { es: Producción, en: Production }
+description:
+  es: Tracking de cosecha, calidad y rendimiento por parcela y por organización.
+  en: Harvest, quality and yield tracking per parcel and organization.
+license: Proprietary
+repository_url: https://github.com/Agromeda/extensions-official-produccion-rural
+categories: [reporting, phytotechnics]
+applies_to:
+  systems: ["*"]
+min_app_version: "2.0.0"
+target_size_kb_max: 2048
+permissions: [read:active_parcel, read:all_parcels, read:milpa_history, write:activity_log, device:camera, ai_edit:invoke, ai_chat:context, storage:local]
+pricing: { model: free }
+contributes:
+  sidebar_entries:
+    - { id: produccion_main, label: { es: Producción, en: Production }, icon: agriculture, route: /produccion, order: 25 }
+  screens:
+    - { id: produccion_dashboard, route: /produccion, runtime: declarative, entry: ui/dashboard.yaml }
+    - { id: produccion_record, route: /produccion/registrar/:parcelId, runtime: declarative, entry: ui/record.yaml }
+    - { id: produccion_quality, route: /produccion/calidad/:harvestId, runtime: declarative, entry: ui/quality.yaml }
+  ai_edit_handlers:
+    - action_key: parcel.harvest.record
+      label: { es: Registrar cosecha, en: Log harvest }
+      category: phytotechnics
+      fields:
+        - { name: parcel_id, type: parcel_id, required: true }
+        - { name: volume_kg, type: number, required: true }
+        - { name: quality_grade, type: enum, enum_values: [primera, segunda, tercera, mixta] }
+        - { name: harvest_date, type: date, required: true }
